@@ -1,7 +1,7 @@
 name: Job Output Example
 on: workflow_dispatch
 jobs:
-  # 1. 값을 만들어 output으로 내보내는 Job
+  # 1. job1 creates a value and exports it as an output
   job1:
     runs-on: ubuntu-latest
     outputs:
@@ -11,7 +11,7 @@ jobs:
         id: create
         run: echo "result=Hello from job1" >> "$GITHUB_OUTPUT"
 
-  # 2. job1의 output을 받아 사용하는 Job
+  # 2. job2 reads job1's output
   job2:
     needs: job1
     runs-on: ubuntu-latest
