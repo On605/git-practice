@@ -17,4 +17,4 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - name: Read Output
-        run: echo "job1 says: ${{ needs.job1.outputs.message }}"
+        run: echo "Output from job1 = ${{ needs.job1.outputs.message }}"
