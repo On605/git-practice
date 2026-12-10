@@ -1,0 +1,20 @@
+name: Job Output Example
+on: workflow_dispatch
+jobs:
+  # 1. 값을 만들어 output으로 내보내는 Job
+  job1:
+    runs-on: ubuntu-latest
+    outputs:
+      message: ${{ steps.create.outputs.result }}
+    steps:
+      - name: Create Output
+        id: create
+        run: echo "result=Hello from job1" >> "$GITHUB_OUTPUT"
+
+  # 2. job1의 output을 받아 사용하는 Job
+  job2:
+    needs: job1
+    runs-on: ubuntu-latest
+    steps:
+      - name: Read Output
+        run: echo "job1 says: ${{ needs.job1.outputs.message }}"
